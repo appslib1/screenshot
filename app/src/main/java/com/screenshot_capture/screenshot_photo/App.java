@@ -1,6 +1,7 @@
 package com.screenshot_capture.screenshot_photo;
 
 import android.app.Application;
+import android.util.Log;
 
 import com.google.android.gms.ads.MobileAds;
 
@@ -10,7 +11,22 @@ public class App extends Application {
     public void onCreate() {
         installForegroundServiceTimeoutGuard();
         super.onCreate();
-        MobileAds.initialize(this, initializationStatus -> { });
+        // Init immédiat : s'enregistre comme ActivityLifecycleCallbacks + ProcessLifecycleOwner
+        // observer avant la 1ère Activity.onStart, pour que le cold-start App Open se déclenche.
+        AppOpenAdManager.init(this);
+        // MobileAds.initialize() peut bloquer 2-5 s sur CPU bas de gamme : background thread
+        // obligatoire pour éviter l'ANR "nativePollOnce" au cold start.
+        Thread admobInit = new Thread(() -> {
+            try {
+                MobileAds.initialize(this, status -> { });
+                AppOpenAdManager appOpen = AppOpenAdManager.getInstance();
+                if (appOpen != null) appOpen.preload();
+            } catch (Exception e) {
+                Log.e("App", "MobileAds init failed: " + e.getMessage());
+            }
+        }, "admob-init");
+        admobInit.setDaemon(true);
+        admobInit.start();
     }
 
     // Suppresses the system-thrown crash that fires when startForegroundService()

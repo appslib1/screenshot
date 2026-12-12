@@ -52,6 +52,11 @@ public class CaptureTriggerActivity extends Activity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // L'user tape sur la notif / le bouton flottant pour CAPTURER l'écran, pas pour ouvrir
+        // l'app. Si on laissait le ProcessLifecycleOwner.onStart déclencher un App Open ici, la
+        // capture serait bloquée derrière une pub — UX catastrophique et clics accidentels garantis.
+        AppOpenAdManager.disableNext();
+
         mode = getIntent().getStringExtra(EXTRA_MODE);
         if (mode == null) mode = MODE_NOTIFICATION;
 

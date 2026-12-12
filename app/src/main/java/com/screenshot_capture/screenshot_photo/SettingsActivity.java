@@ -186,6 +186,8 @@ public class SettingsActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (adView != null) adView.resume();
+        // Consomme la navigation aller depuis MainActivity (click « Settings »).
+        InterstitialAdManager.getInstance().showOnNavigationEntry(this);
     }
 
     @Override

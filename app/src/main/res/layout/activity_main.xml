@@ -113,10 +113,14 @@
 
     </LinearLayout>
 
+    <!-- Espace tampon au-dessus de la bannière : les boutons Turn on / Your screenshots /
+         Settings / Exit sont des cibles tactiles juste au-dessus. Sans ce padding, un tap qui
+         glisse en bas d'un bouton tombe directement sur l'ad. -->
     <FrameLayout
         android:id="@+id/ad_view_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
-        android:minHeight="50dp" />
+        android:paddingTop="16dp"
+        android:visibility="gone" />
 </LinearLayout>

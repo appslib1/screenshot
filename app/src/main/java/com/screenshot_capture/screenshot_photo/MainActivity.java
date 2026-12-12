@@ -95,6 +95,9 @@ public class MainActivity extends AppCompatActivity {
             SharedPreferences adPrefs = getSharedPreferences(PREF_NAME_AD, MODE_PRIVATE);
             int count = adPrefs.getInt("ad_click_count", 0);
             adPrefs.edit().putInt("ad_click_count", count + 1).apply();
+            // Preload + arm : le target consomme à son onResume via showOnNavigationEntry.
+            InterstitialAdManager.getInstance().preloadForNavigation(MainActivity.this);
+            InterstitialAdManager.getInstance().armNavigationAd();
             startActivity(new Intent(MainActivity.this, SettingsActivity.class));
         });
 
@@ -239,6 +242,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void browse() {
+        // Preload + arm : la galerie est la nav aller la plus fréquente, c'est le meilleur
+        // placement « after completed action » pour un interstitiel à faible CTR.
+        InterstitialAdManager.getInstance().preloadForNavigation(this);
+        InterstitialAdManager.getInstance().armNavigationAd();
         startActivity(new Intent(this, ListActivity.class));
     }
 
@@ -353,6 +360,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (adView != null) adView.resume();
+        // Si une nav aller armée pointait vers Main (retour depuis le drawer d'une future
+        // activity), on consomme ici. Sinon no-op.
+        InterstitialAdManager.getInstance().showOnNavigationEntry(this);
     }
 
     @Override

@@ -288,6 +288,8 @@ public class SingleActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (adView != null) adView.resume();
+        // Consomme la navigation aller depuis ListActivity.
+        InterstitialAdManager.getInstance().showOnNavigationEntry(this);
     }
 
     @Override

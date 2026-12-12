@@ -60,10 +60,14 @@
         </LinearLayout>
     </FrameLayout>
 
+    <!-- Espace tampon au-dessus de la bannière : les thumbnails de la grille sont cliquables
+         jusqu'au bas de leur zone. Sans ce padding, un tap qui glisse sur la dernière ligne
+         de la grille tombe directement sur l'ad. -->
     <FrameLayout
         android:id="@+id/ad_view_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
-        android:minHeight="50dp" />
+        android:paddingTop="16dp"
+        android:visibility="gone" />
 </LinearLayout>

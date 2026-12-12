@@ -114,10 +114,14 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Espace tampon au-dessus de la bannière : les switches (notification / bouton flottant /
+         son) finissent près du bas de l'écran. Sans ce padding, un tap glissé sur le dernier
+         switch tombe directement sur l'ad. -->
     <FrameLayout
         android:id="@+id/ad_view_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
-        android:minHeight="50dp" />
+        android:paddingTop="16dp"
+        android:visibility="gone" />
 </LinearLayout>

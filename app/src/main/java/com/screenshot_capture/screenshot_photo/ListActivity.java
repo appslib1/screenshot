@@ -122,6 +122,9 @@ public class ListActivity extends AppCompatActivity {
         Intent intent = new Intent(this, SingleActivity.class);
         intent.putExtra("img_uri", this.mediaList.get(position));
         intent.putExtra("fromList", "yes");
+        // Nav aller List → Single : preload + arm, le target consomme à son onResume.
+        InterstitialAdManager.getInstance().preloadForNavigation(this);
+        InterstitialAdManager.getInstance().armNavigationAd();
         startActivityForResult(intent, REQUEST_CODE_VIEW_IMAGE);
     }
 
@@ -187,6 +190,8 @@ public class ListActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (adView != null) adView.resume();
+        // Consomme la navigation aller depuis MainActivity (click « Your screenshots »).
+        InterstitialAdManager.getInstance().showOnNavigationEntry(this);
     }
 
     @Override
