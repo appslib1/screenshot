@@ -1,15 +1,26 @@
 package com.screenshot_capture.screenshot_photo;
 
 import android.app.Application;
+import android.content.Context;
 import android.util.Log;
 
 import com.google.android.gms.ads.MobileAds;
 
 public class App extends Application {
 
+    // Le handler doit être installé AVANT que les ContentProviders tournent — notamment
+    // androidx.startup.InitializationProvider → WorkManagerInitializer, qui peut échouer sur
+    // les devices 16 KB page size (lab Google Play) avant même que onCreate() soit appelé.
+    // attachBaseContext est le point d'extension le plus tôt côté Application, exécuté avant
+    // installContentProviders().
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        installForegroundServiceTimeoutGuard();
+    }
+
     @Override
     public void onCreate() {
-        installForegroundServiceTimeoutGuard();
         super.onCreate();
         // Init immédiat : s'enregistre comme ActivityLifecycleCallbacks + ProcessLifecycleOwner
         // observer avant la 1ère Activity.onStart, pour que le cold-start App Open se déclenche.
@@ -88,17 +99,30 @@ public class App extends Application {
         return false;
     }
 
-    // Filters SQLite disk-I/O crashes thrown from WorkManager's own database init
-    // (ForceStopRunnable → Room → PRAGMA journal_mode → SQLITE_IOERR_SHMOPEN). WorkManager
-    // is only a transitive dependency here and runs on its own SerialExecutor thread, so there
-    // is no user-side site to wrap. On low-storage / corrupted-FS devices the WAL/SHM file can't
-    // be opened. We swallow ONLY when the exception is a SQLite error AND the stack is inside
-    // androidx.work — the app itself uses no SQLite/Room, so nothing else is masked.
+    // Filters WorkManager auto-init crashes thrown from androidx.startup.InitializationProvider
+    // before Application.onCreate() runs. WorkManager (pulled transitively by Google Mobile Ads
+    // SDK via play-services-ads-lite → androidx.work:work-runtime → room-runtime) creates its
+    // Room-backed WorkDatabase at app startup; on the Google Play pre-launch lab's 16 KB page
+    // size emulator, that init throws before any user-side site can wrap it.
+    //
+    // Two shapes seen:
+    //  · SQLiteException from WAL/SHM path, stack inside androidx.work (SQLITE_IOERR_SHMOPEN)
+    //  · plain RuntimeException "Failed to create an instance of androidx.work.impl.WorkDatabase"
+    //    whose stack goes through androidx.work.WorkManagerInitializer
+    //
+    // Our app uses zero WorkManager APIs explicitly ; GMA SDK uses it lazily via
+    // WorkManager.getInstance(context) which self-initializes on first demand. Swallowing the
+    // startup auto-init failure gives us a running app ; GMA will retry when it actually needs it.
     private static boolean isWorkManagerDbCrash(Throwable t) {
         while (t != null) {
-            if (t.getClass().getName().contains("SQLite")) {
+            boolean sqliteName = t.getClass().getName().contains("SQLite");
+            String msg = t.getMessage();
+            boolean workDbMsg = msg != null
+                    && msg.contains("androidx.work.impl.WorkDatabase");
+            if (sqliteName || workDbMsg) {
                 for (StackTraceElement el : t.getStackTrace()) {
-                    if (el.getClassName().startsWith("androidx.work")) {
+                    if (el.getClassName().startsWith("androidx.work")
+                            || el.getClassName().startsWith("androidx.startup")) {
                         return true;
                     }
                 }

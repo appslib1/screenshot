@@ -3,8 +3,8 @@
 # min_api: 21
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: df64e765ff395d3c00b504ebf07092869b0b6ef4415598b8bdbe3d1bcdacddba
-# pg_map_hash: SHA-256 df64e765ff395d3c00b504ebf07092869b0b6ef4415598b8bdbe3d1bcdacddba
+# pg_map_id: 4f0b4112e5f5f09b674c512ff968781e1c59331f7208c34960b1107b131aabb0
+# pg_map_hash: SHA-256 4f0b4112e5f5f09b674c512ff968781e1c59331f7208c34960b1107b131aabb0
 android.media.MediaDrmThrowable -> android.media.MediaDrmThrowable:
 # {"id":"com.android.tools.r8.synthesized"}
     void <clinit>() -> <clinit>
@@ -31363,15 +31363,15 @@ androidx.core.app.ActivityCompat$$ExternalSyntheticLambda1 -> x1:
     559:562:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.attemptShowWithLoader():287:287 -> run
     559:562:void ActivityCompat$$ExternalSyntheticLambda1.run():0 -> run
     563:568:void ActivityCompat$$ExternalSyntheticLambda1.run():0:0 -> run
-    569:576:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():21:21 -> run
+    569:576:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():32:32 -> run
     569:576:void ActivityCompat$$ExternalSyntheticLambda1.run():0 -> run
     577:580:com.screenshot_capture.screenshot_photo.AppOpenAdManager com.screenshot_capture.screenshot_photo.AppOpenAdManager.getInstance():113:113 -> run
-    577:580:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():22 -> run
+    577:580:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():33 -> run
     577:580:void ActivityCompat$$ExternalSyntheticLambda1.run():0 -> run
     581:585:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.preload():427:427 -> run
-    581:585:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():23 -> run
+    581:585:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():34 -> run
     581:585:void ActivityCompat$$ExternalSyntheticLambda1.run():0 -> run
-    586:609:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():25:25 -> run
+    586:609:void com.screenshot_capture.screenshot_photo.App.lambda$onCreate$0():36:36 -> run
     586:609:void ActivityCompat$$ExternalSyntheticLambda1.run():0 -> run
     610:614:void ActivityCompat$$ExternalSyntheticLambda1.run():0:0 -> run
     615:620:void androidx.core.app.ActivityCompat.lambda$recreate$0(android.app.Activity):664:664 -> run
@@ -304049,76 +304049,85 @@ com.screenshot_capture.screenshot_photo.App -> com.screenshot_capture.screenshot
 # {"id":"sourceFile","fileName":"App.java"}
     int $r8$clinit -> g
       # {"id":"com.android.tools.r8.synthesized"}
-    1:4:void <init>():8:8 -> <init>
-    1:4:void installForegroundServiceTimeoutGuard():38:38 -> onCreate
-    1:4:void onCreate():12 -> onCreate
-    5:12:void installForegroundServiceTimeoutGuard():39:39 -> onCreate
-    5:12:void onCreate():12 -> onCreate
-    13:15:void onCreate():13:13 -> onCreate
-    16:18:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):0:0 -> onCreate
-    16:18:void onCreate():16 -> onCreate
-    19:24:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):106:106 -> onCreate
-    19:24:void onCreate():16 -> onCreate
-    25:31:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):107:107 -> onCreate
-    25:31:void onCreate():16 -> onCreate
-    32:34:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):108:108 -> onCreate
-    32:34:void onCreate():16 -> onCreate
-    35:36:androidx.lifecycle.ProcessLifecycleOwner androidx.lifecycle.ProcessLifecycleOwner.access$getNewInstance$cp():43:43 -> onCreate
-    35:36:androidx.lifecycle.LifecycleOwner androidx.lifecycle.ProcessLifecycleOwner$Companion.get():80 -> onCreate
-    35:36:androidx.lifecycle.LifecycleOwner androidx.lifecycle.ProcessLifecycleOwner.get():0 -> onCreate
-    35:36:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):109 -> onCreate
-    35:36:void onCreate():16 -> onCreate
-    37:38:androidx.lifecycle.Lifecycle androidx.lifecycle.ProcessLifecycleOwner.getLifecycle():187:187 -> onCreate
-    37:38:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):109 -> onCreate
+    1:4:void <init>():9:9 -> <init>
+    1:3:void attachBaseContext(android.content.Context):18:18 -> attachBaseContext
+    4:7:void installForegroundServiceTimeoutGuard():49:49 -> attachBaseContext
+    4:7:void attachBaseContext(android.content.Context):19 -> attachBaseContext
+    8:16:void installForegroundServiceTimeoutGuard():50:50 -> attachBaseContext
+    8:16:void attachBaseContext(android.content.Context):19 -> attachBaseContext
+    1:3:void onCreate():24:24 -> onCreate
+    4:6:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):0:0 -> onCreate
+    4:6:void onCreate():27 -> onCreate
+    7:12:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):106:106 -> onCreate
+    7:12:void onCreate():27 -> onCreate
+    13:19:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):107:107 -> onCreate
+    13:19:void onCreate():27 -> onCreate
+    20:22:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):108:108 -> onCreate
+    20:22:void onCreate():27 -> onCreate
+    23:24:androidx.lifecycle.ProcessLifecycleOwner androidx.lifecycle.ProcessLifecycleOwner.access$getNewInstance$cp():43:43 -> onCreate
+    23:24:androidx.lifecycle.LifecycleOwner androidx.lifecycle.ProcessLifecycleOwner$Companion.get():80 -> onCreate
+    23:24:androidx.lifecycle.LifecycleOwner androidx.lifecycle.ProcessLifecycleOwner.get():0 -> onCreate
+    23:24:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):109 -> onCreate
+    23:24:void onCreate():27 -> onCreate
+    25:26:androidx.lifecycle.Lifecycle androidx.lifecycle.ProcessLifecycleOwner.getLifecycle():187:187 -> onCreate
+    25:26:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):109 -> onCreate
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    37:38:void onCreate():16 -> onCreate
-    39:43:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):109:109 -> onCreate
-    39:43:void onCreate():16 -> onCreate
-    44:44:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):110:110 -> onCreate
-    44:44:void onCreate():16 -> onCreate
-    45:58:void onCreate():19:19 -> onCreate
-    59:61:void onCreate():28:28 -> onCreate
-    62:66:void onCreate():29:29 -> onCreate
-    67:68:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):110:110 -> onCreate
-    67:68:void onCreate():16 -> onCreate
-com.screenshot_capture.screenshot_photo.App$$ExternalSyntheticLambda1 -> f5:
+    25:26:void onCreate():27 -> onCreate
+    27:31:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):109:109 -> onCreate
+    27:31:void onCreate():27 -> onCreate
+    32:32:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):110:110 -> onCreate
+    32:32:void onCreate():27 -> onCreate
+    33:46:void onCreate():30:30 -> onCreate
+    47:49:void onCreate():39:39 -> onCreate
+    50:54:void onCreate():40:40 -> onCreate
+    55:56:void com.screenshot_capture.screenshot_photo.AppOpenAdManager.init(android.app.Application):110:110 -> onCreate
+    55:56:void onCreate():27 -> onCreate
+com.screenshot_capture.screenshot_photo.App$$ExternalSyntheticLambda0 -> f5:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    java.lang.Thread$UncaughtExceptionHandler com.screenshot_capture.screenshot_photo.App$$InternalSyntheticLambda$2$238860cc382fb8962bb1e184d5083bc46c42eec970cb1358504860ac77155ba9$0.f$0 -> a
+    java.lang.Thread$UncaughtExceptionHandler com.screenshot_capture.screenshot_photo.App$$InternalSyntheticLambda$1$238860cc382fb8962bb1e184d5083bc46c42eec970cb1358504860ac77155ba9$0.f$0 -> a
       # {"id":"com.android.tools.r8.synthesized"}
-    1:1:void App$$ExternalSyntheticLambda1.<init>(java.lang.Thread$UncaughtExceptionHandler):0:0 -> <init>
+    1:1:void App$$ExternalSyntheticLambda0.<init>(java.lang.Thread$UncaughtExceptionHandler):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    6:13:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):57:57 -> uncaughtException
-    6:13:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):40 -> uncaughtException
+    6:13:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):68:68 -> uncaughtException
+    6:13:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):51 -> uncaughtException
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Thread;Ljava/lang/Throwable;)V"}
-    14:23:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):59:59 -> uncaughtException
-    14:23:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):40 -> uncaughtException
-    24:31:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):63:63 -> uncaughtException
-    24:31:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):40 -> uncaughtException
-    32:37:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):64:64 -> uncaughtException
-    32:37:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):40 -> uncaughtException
-    38:46:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):65:65 -> uncaughtException
-    38:46:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):40 -> uncaughtException
-    47:54:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):69:69 -> uncaughtException
-    47:54:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):40 -> uncaughtException
-    55:58:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):80:80 -> uncaughtException
-    55:58:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):43 -> uncaughtException
-    59:64:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):81:81 -> uncaughtException
-    59:64:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):43 -> uncaughtException
-    65:73:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):82:82 -> uncaughtException
-    65:73:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):43 -> uncaughtException
-    74:81:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):86:86 -> uncaughtException
-    74:81:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):43 -> uncaughtException
-    82:97:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):99:99 -> uncaughtException
-    82:97:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):46 -> uncaughtException
-    98:107:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):100:100 -> uncaughtException
-    98:107:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):46 -> uncaughtException
-    108:123:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):101:101 -> uncaughtException
-    108:123:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):46 -> uncaughtException
-    124:128:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):106:106 -> uncaughtException
-    124:128:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):46 -> uncaughtException
-    129:132:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):49:49 -> uncaughtException
-    133:136:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):50:50 -> uncaughtException
+    14:23:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):70:70 -> uncaughtException
+    14:23:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):51 -> uncaughtException
+    24:31:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):74:74 -> uncaughtException
+    24:31:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):51 -> uncaughtException
+    32:37:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):75:75 -> uncaughtException
+    32:37:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):51 -> uncaughtException
+    38:47:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):76:76 -> uncaughtException
+    38:47:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):51 -> uncaughtException
+    48:55:boolean com.screenshot_capture.screenshot_photo.App.isForegroundServiceTimeoutCrash(java.lang.Throwable):80:80 -> uncaughtException
+    48:55:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):51 -> uncaughtException
+    56:59:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):91:91 -> uncaughtException
+    56:59:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):54 -> uncaughtException
+    60:65:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):92:92 -> uncaughtException
+    60:65:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):54 -> uncaughtException
+    66:74:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):93:93 -> uncaughtException
+    66:74:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):54 -> uncaughtException
+    75:82:boolean com.screenshot_capture.screenshot_photo.App.isThreadStartDuringShutdownCrash(java.lang.Throwable):97:97 -> uncaughtException
+    75:82:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):54 -> uncaughtException
+    83:96:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):118:118 -> uncaughtException
+    83:96:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    97:103:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):119:119 -> uncaughtException
+    97:103:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    104:105:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):120:120 -> uncaughtException
+    104:105:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    106:118:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):121:121 -> uncaughtException
+    106:118:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    119:127:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):123:123 -> uncaughtException
+    119:127:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    128:139:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):124:124 -> uncaughtException
+    128:139:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    140:155:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):125:125 -> uncaughtException
+    140:155:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    156:160:boolean com.screenshot_capture.screenshot_photo.App.isWorkManagerDbCrash(java.lang.Throwable):130:130 -> uncaughtException
+    156:160:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):57 -> uncaughtException
+    161:164:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):60:60 -> uncaughtException
+    165:168:void com.screenshot_capture.screenshot_photo.App.lambda$installForegroundServiceTimeoutGuard$0(java.lang.Thread$UncaughtExceptionHandler,java.lang.Thread,java.lang.Throwable):61:61 -> uncaughtException
 com.screenshot_capture.screenshot_photo.App$$ExternalSyntheticLambda2 -> g5:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
