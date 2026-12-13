@@ -16,3 +16,15 @@
 # after R8 renames classes; hide original source file names.
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# Room (pulled transitively by WorkManager via play-services-ads) uses
+# reflection to instantiate the generated *_Impl class via Class.newInstance(),
+# which R8 cannot see. Without this rule R8 strips the no-arg constructor of
+# WorkDatabase_Impl and Room throws at startup:
+#   "Failed to create an instance of androidx.work.impl.WorkDatabase"
+# Thrown from androidx.startup.InitializationProvider → kills the process
+# before Application.onCreate() runs. Keep every RoomDatabase subclass's
+# no-arg ctor.
+-keep class * extends androidx.room.RoomDatabase {
+    <init>();
+}

@@ -8,15 +8,21 @@ import com.google.android.gms.ads.MobileAds;
 
 public class App extends Application {
 
-    // Le handler doit être installé AVANT que les ContentProviders tournent — notamment
-    // androidx.startup.InitializationProvider → WorkManagerInitializer, qui peut échouer sur
-    // les devices 16 KB page size (lab Google Play) avant même que onCreate() soit appelé.
-    // attachBaseContext est le point d'extension le plus tôt côté Application, exécuté avant
-    // installContentProviders().
+    // Static initializer : s'exécute dès que la classe App est chargée par le ClassLoader,
+    // avant même que <init> ou attachBaseContext ne tournent. Garantit que le handler est
+    // en place avant que le framework n'installe les ContentProviders (androidx.startup
+    // → WorkManagerInitializer).
+    static {
+        installForegroundServiceTimeoutGuard();
+    }
+
     @Override
     protected void attachBaseContext(Context base) {
-        super.attachBaseContext(base);
+        // Double sécurité : réinstalle au cas où quelque chose aurait écrasé le handler
+        // entre le class-load et attachBaseContext. Appel AVANT super pour ne pas dépendre
+        // de super.attachBaseContext().
         installForegroundServiceTimeoutGuard();
+        super.attachBaseContext(base);
     }
 
     @Override
@@ -45,7 +51,7 @@ public class App extends Application {
     // devices the LMK can kill the process or scheduling delays push past the
     // deadline before our code runs — there is no try/catch site we can add to
     // prevent it, so we filter the exception here and let everything else through.
-    private void installForegroundServiceTimeoutGuard() {
+    private static void installForegroundServiceTimeoutGuard() {
         final Thread.UncaughtExceptionHandler defaultHandler = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
             if (isForegroundServiceTimeoutCrash(throwable)) {
@@ -99,33 +105,23 @@ public class App extends Application {
         return false;
     }
 
-    // Filters WorkManager auto-init crashes thrown from androidx.startup.InitializationProvider
-    // before Application.onCreate() runs. WorkManager (pulled transitively by Google Mobile Ads
-    // SDK via play-services-ads-lite → androidx.work:work-runtime → room-runtime) creates its
-    // Room-backed WorkDatabase at app startup; on the Google Play pre-launch lab's 16 KB page
-    // size emulator, that init throws before any user-side site can wrap it.
-    //
-    // Two shapes seen:
-    //  · SQLiteException from WAL/SHM path, stack inside androidx.work (SQLITE_IOERR_SHMOPEN)
-    //  · plain RuntimeException "Failed to create an instance of androidx.work.impl.WorkDatabase"
-    //    whose stack goes through androidx.work.WorkManagerInitializer
-    //
-    // Our app uses zero WorkManager APIs explicitly ; GMA SDK uses it lazily via
-    // WorkManager.getInstance(context) which self-initializes on first demand. Swallowing the
-    // startup auto-init failure gives us a running app ; GMA will retry when it actually needs it.
+    // Filters WorkManager / androidx.startup auto-init crashes thrown from the
+    // InitializationProvider ContentProvider before Application.onCreate() runs.
+    // Match is message-only (not stack frames): R8 class-merging renames androidx.work.*
+    // and androidx.startup.AppInitializer into synthetic classes (e.g. tm1, kp0), which
+    // breaks startsWith("androidx.work"/"androidx.startup") checks on StackTraceElement.
+    // String constants in exception messages are kept verbatim by R8, so we match those.
     private static boolean isWorkManagerDbCrash(Throwable t) {
         while (t != null) {
-            boolean sqliteName = t.getClass().getName().contains("SQLite");
             String msg = t.getMessage();
-            boolean workDbMsg = msg != null
-                    && msg.contains("androidx.work.impl.WorkDatabase");
-            if (sqliteName || workDbMsg) {
-                for (StackTraceElement el : t.getStackTrace()) {
-                    if (el.getClassName().startsWith("androidx.work")
-                            || el.getClassName().startsWith("androidx.startup")) {
-                        return true;
-                    }
-                }
+            if (msg != null
+                    && (msg.contains("androidx.work.impl.WorkDatabase")
+                        || msg.contains("Unable to get provider androidx.startup")
+                        || msg.contains("Failed to create an instance of"))) {
+                return true;
+            }
+            if (t.getClass().getName().contains("SQLite")) {
+                return true;
             }
             t = t.getCause();
         }
